@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink text-cream font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background: #C8A24B;
+    color: #0D0D0D;
+  }
+
+  :focus-visible {
+    outline: 1px solid #C8A24B;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[11px] tracking-[0.3em] uppercase text-gold font-body font-medium;
+  }
+
+  .section-pad {
+    @apply py-20 md:py-28 lg:py-36;
+  }
+
+  .container-luxe {
+    @apply max-w-7xl mx-auto px-6 lg:px-8 w-full;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 bg-gold text-ink px-8 py-4 text-xs tracking-[0.2em] uppercase font-medium transition-all duration-500 ease-editorial hover:bg-cream hover:tracking-[0.25em];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-cream/30 text-cream px-8 py-4 text-xs tracking-[0.2em] uppercase font-medium transition-all duration-500 ease-editorial hover:border-gold hover:text-gold;
+  }
+}
+
+/* hide scrollbar on horizontal filter/scroll strips without losing function */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
